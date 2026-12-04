@@ -8,6 +8,9 @@ ignore = [
     { id = "RUSTSEC-2026-0370", reason = "zvariant: transitive via eframe accesskit on Linux, no fix upstream" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names: transitive via eframe accesskit on Linux, no fix upstream" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive: transitive via eframe accesskit on Linux, no fix upstream" },
+    # unmaintained (not vulnerable); direct dep used for local time and formatting. Tracked for migration
+    # to jiff in https://github.com/BurpCraft/burpcraft/issues/55
+    { id = "RUSTSEC-2026-0543", reason = "chrono: unmaintained, no known vulnerability; migration to jiff tracked" },
 ]
 
 [licenses]
