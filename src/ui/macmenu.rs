@@ -16,12 +16,7 @@ pub struct NativeMenu {
 }
 
 fn item(id: &str, text: &str, acc: Option<(Modifiers, Code)>) -> MenuItem {
-    MenuItem::with_id(
-        id,
-        text,
-        true,
-        acc.map(|(m, c)| Accelerator::new(Some(m), c)),
-    )
+    MenuItem::with_id(id, text, true, acc.map(|(m, c)| Accelerator::new(m, c)))
 }
 
 /// Menu item id → command. Ids are the `Cmd` variant names; tabs are `tab:<name>`.
@@ -47,7 +42,7 @@ fn cmd(id: &str) -> Option<Cmd> {
 
 impl NativeMenu {
     pub fn new(ctx: &egui::Context) -> Self {
-        let cmd_key = Modifiers::SUPER;
+        let cmd_key = Modifiers::META;
         let rest = item("rest", "Start REST API (127.0.0.1:1337)", None);
         let mcp = item("mcp", "Start MCP server (127.0.0.1:1338)", None);
         let intercept = CheckMenuItem::with_id("intercept", "Intercept", true, false, None);
@@ -145,10 +140,10 @@ impl NativeMenu {
         help.set_as_help_menu_for_nsapp();
         let (tx, rx) = mpsc::channel();
         let ctx = ctx.clone();
-        muda::MenuEvent::set_event_handler(Some(move |e: muda::MenuEvent| {
+        muda::MenuEvent::set_event_handler(Some(std::sync::Arc::new(move |e: muda::MenuEvent| {
             let _ = tx.send(e.id);
             ctx.request_repaint();
-        }));
+        })));
         Self {
             _menu: menu,
             rx,
